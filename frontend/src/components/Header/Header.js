@@ -24,7 +24,7 @@ export default function Header() {
                 <div className={classes.menu}>
                   <Link to="/profile">Profile</Link>
                   <Link to="/orders">Orders</Link>
-                  <a onClick={logout}>Logout</a>
+                  <button onClick={logout} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, textDecoration: 'none', color: 'inherit' }}>Logout</button>
                 </div>
               </li>
             ) : (

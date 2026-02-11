@@ -53,7 +53,7 @@ export async function changePassword(passwords) {
 
 export async function getAll(searchTerm) {
   try {
-    const { data } = await axios.get('/api/users/getAll/' + (searchTerm ?? ''));
+    const { data } = await axios.get('/api/users/getall/' + (searchTerm ?? ''));
     return data;
   } catch (error) {
     console.error('Error getting all users:', error);

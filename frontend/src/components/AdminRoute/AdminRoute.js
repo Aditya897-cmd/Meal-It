@@ -5,15 +5,16 @@ import AuthRoute from '../AuthRoute/AuthRoute';
 
 function AdminRoute({ children }) {
   const { user } = useAuth();
-  return user.isAdmin ? (
-    children
-  ) : (
-    <NotFound
-      linkRoute="/dashboard"
-      linkText="Go to Dashboard"
-      message="You don't have access to this page"
-    />
-  );
+  if (!user || !user.isAdmin) {
+    return (
+      <NotFound
+        linkRoute="/dashboard"
+        linkText="Go to Dashboard"
+        message="You don't have access to this page"
+      />
+    );
+  }
+  return children;
 }
 
 const AdminRouteExport = ({ children }) => (

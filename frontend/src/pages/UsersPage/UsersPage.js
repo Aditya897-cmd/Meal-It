@@ -54,10 +54,13 @@ export default function UsersPage() {
               <span>{user.isAdmin ? '✅' : '❌'}</span>
               <span className={classes.actions}>
                 <Link to={'/admin/editUser/' + user.id}>Edit</Link>
-                {auth.user.id !== user.id && (
-                  <Link onClick={() => handleToggleBlock(user.id)}>
+                {auth.user && auth.user.id !== user.id && (
+                  <button 
+                    onClick={() => handleToggleBlock(user.id)}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', textDecoration: 'underline' }}
+                  >
                     {user.isBlocked ? 'Unblock' : 'Block'}
-                  </Link>
+                  </button>
                 )}
               </span>
             </div>

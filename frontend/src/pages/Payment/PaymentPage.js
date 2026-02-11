@@ -5,15 +5,30 @@ import Title from '../../components/Title/Title';
 import OrderItemsList from '../../components/OrderItemsList/OrderItemsList';
 import Map from '../../components/Map/Map';
 import PaypalButtons from '../../components/PaypalButtons/PaypalButtons';
+import NotFound from '../../components/NotFound/NotFound';
 
 export default function PaymentPage() {
   const [order, setOrder] = useState();
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    getNewOrderForCurrentUser().then(data => setOrder(data));
+    getNewOrderForCurrentUser()
+      .then(data => {
+        setOrder(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        setLoading(false);
+      });
   }, []);
 
-  if (!order) return;
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!order) {
+    return <NotFound message="No pending order found" linkText="Go to Home" />;
+  }
 
   return (
     <>

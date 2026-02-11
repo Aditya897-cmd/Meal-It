@@ -9,23 +9,39 @@ import classes from './foodPage.module.css';
 import NotFound from '../../components/NotFound/NotFound';
 
 export default function FoodPage() {
-  const [food, setFood] = useState({});
+  const [food, setFood] = useState(null);
+  const [loading, setLoading] = useState(true);
   const { id } = useParams();
   const { addToCart } = useCart();
   const navigate = useNavigate();
 
   const handleAddToCart = () => {
-    addToCart(food);
-    navigate('/cart');
+    if (food) {
+      addToCart(food);
+      navigate('/cart');
+    }
   };
 
   useEffect(() => {
-    getById(id).then(setFood);
+    setLoading(true);
+    getById(id)
+      .then(data => {
+        setFood(data);
+        setLoading(false);
+      })
+      .catch(() => {
+        setFood(null);
+        setLoading(false);
+      });
   }, [id]);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
 
   return (
     <>
-      {!food ? (
+      {!food || !food.id ? (
         <NotFound message="Food Not Found!" linkText="Back To Homepage" />
       ) : (
         <div className={classes.container}>

@@ -33,14 +33,15 @@ export default function FoodEditPage() {
       reset(food);
       setImageUrl(food.imageUrl);
     });
-  }, [foodId]);
+  }, [foodId, isEditMode, reset]);
 
   const submit = async foodData => {
     const food = { ...foodData, imageUrl };
 
     if (isEditMode) {
-      await update(food);
+      await update({ ...food, id: foodId });
       toast.success(`Food "${food.name}" updated successfully!`);
+      navigate('/admin/foods');
       return;
     }
 

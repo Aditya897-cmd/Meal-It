@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCart } from '../../hooks/useCart';
 import { useAuth } from '../../hooks/useAuth';
 import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-toastify';
 import { createOrder } from '../../services/orderService';
@@ -12,6 +11,7 @@ import Input from '../../components/Input/Input';
 import Button from '../../components/Button/Button';
 import OrderItemsList from '../../components/OrderItemsList/OrderItemsList';
 import Map from '../../components/Map/Map';
+
 export default function CheckoutPage() {
   const { cart } = useCart();
   const { user } = useAuth();
@@ -24,14 +24,30 @@ export default function CheckoutPage() {
     handleSubmit,
   } = useForm();
 
+  useEffect(() => {
+    if (cart.items.length === 0) {
+      toast.warning('Your cart is empty');
+      navigate('/cart');
+    }
+  }, [cart.items.length, navigate]);
+
   const submit = async data => {
+    if (cart.items.length === 0) {
+      toast.warning('Your cart is empty');
+      return;
+    }
+
     if (!order.addressLatLng) {
       toast.warning('Please select your location on the map');
       return;
     }
 
-    await createOrder({ ...order, name: data.name, address: data.address });
-    navigate('/payment');
+    try {
+      await createOrder({ ...order, name: data.name, address: data.address });
+      navigate('/payment');
+    } catch (error) {
+      toast.error('Failed to create order. Please try again.');
+    }
   };
 
   return (

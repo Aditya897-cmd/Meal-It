@@ -13,18 +13,27 @@ export default function OrderTrackPage() {
   const [order, setOrder] = useState();
 
   useEffect(() => {
-    orderId &&
-      trackOrderById(orderId).then(order => {
-        setOrder(order);
-      });
-  }, []);
+    if (orderId) {
+      trackOrderById(orderId)
+        .then(order => {
+          setOrder(order);
+        })
+        .catch(() => {
+          setOrder(null);
+        });
+    }
+  }, [orderId]);
 
-  if (!orderId)
+  if (!orderId) {
     return <NotFound message="Order Not Found" linkText="Go To Home Page" />;
+  }
+
+  if (!order) {
+    return <NotFound message="Order Not Found" linkText="Go To Home Page" />;
+  }
 
   return (
-    order && (
-      <div className={classes.container}>
+    <div className={classes.container}>
         <div className={classes.content}>
           <h1>Order #{order.id}</h1>
           <div className={classes.header}>

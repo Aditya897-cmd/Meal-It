@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import handler from 'express-async-handler';
 import auth from '../middleware/auth.mid.js';
-import { BAD_REQUEST } from '../constants/httpStatus.js';
+import { BAD_REQUEST, UNAUTHORIZED } from '../constants/httpStatus.js';
 import { OrderModel } from '../models/order.model.js';
 import { OrderStatus } from '../constants/orderStatus.js';
 import { UserModel } from '../models/user.model.js';
@@ -15,7 +15,10 @@ router.post(
   handler(async (req, res) => {
     const order = req.body;
 
-    if (order.items.length <= 0) res.status(BAD_REQUEST).send('Cart Is Empty!');
+    if (order.items.length <= 0) {
+      res.status(BAD_REQUEST).send('Cart Is Empty!');
+      return;
+    }
 
     await OrderModel.deleteOne({
       user: req.user.id,
@@ -64,9 +67,12 @@ router.get(
 
     const order = await OrderModel.findOne(filter);
 
-    if (!order) return res.send(UNAUTHORIZED);
+    if (!order) {
+      res.status(UNAUTHORIZED).send('Order Not Found');
+      return;
+    }
 
-    return res.send(order);
+    res.send(order);
   })
 );
 

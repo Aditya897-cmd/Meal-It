@@ -7,6 +7,7 @@ import foodRouter from './routers/food.router.js';
 import userRouter from './routers/user.router.js';
 import orderRouter from './routers/order.router.js';
 import uploadRouter from './routers/upload.router.js';
+import voiceOrderRouter from './routers/voiceOrder.router.js';
 
 import { dbconnect } from './config/database.config.js';
 import path, { dirname } from 'path';
@@ -28,6 +29,7 @@ app.use('/api/foods', foodRouter);
 app.use('/api/users', userRouter);
 app.use('/api/orders', orderRouter);
 app.use('/api/upload', uploadRouter);
+app.use('/api/voice-order', voiceOrderRouter);
 
 const publicFolder = path.join(__dirname, 'public');
 app.use(express.static(publicFolder));
@@ -37,7 +39,8 @@ app.get('*', (req, res) => {
     res.sendFile(indexFilePath);
 });
 
-const PORT = 5000;
+// const PORT = 5001;
+const PORT = process.env.PORT || 5001;
 app.listen(PORT, () => {
     console.log('listening on port ' + PORT);
 });

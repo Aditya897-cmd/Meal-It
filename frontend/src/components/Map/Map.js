@@ -12,12 +12,15 @@ import { toast } from 'react-toastify';
 import * as L from 'leaflet';
 
 export default function Map({ readonly, location, onChange }) {
+  const center = location ? [parseFloat(location.lat), parseFloat(location.lng)] : [0, 0];
+  const zoom = location ? 13 : 1;
+
   return (
     <div className={classes.container}>
       <MapContainer
         className={classes.map}
-        center={[0, 0]}
-        zoom={1}
+        center={center}
+        zoom={zoom}
         dragging={!readonly}
         touchZoom={!readonly}
         doubleClickZoom={!readonly}
@@ -38,16 +41,8 @@ export default function Map({ readonly, location, onChange }) {
 }
 
 function FindButtonAndMarker({ readonly, location, onChange }) {
-  const [position, setPosition] = useState(location);
-
-  useEffect(() => {
-    if (readonly) {
-      map.setView(position, 13);
-      return;
-    }
-    if (position) onChange(position);
-  }, [position]);
-
+  const initialPosition = location ? L.latLng(parseFloat(location.lat), parseFloat(location.lng)) : null;
+  const [position, setPosition] = useState(initialPosition);
   const map = useMapEvents({
     click(e) {
       !readonly && setPosition(e.latlng);
@@ -60,6 +55,18 @@ function FindButtonAndMarker({ readonly, location, onChange }) {
       toast.error(e.message);
     },
   });
+
+  useEffect(() => {
+    if (readonly && position) {
+      map.setView([position.lat, position.lng], 13);
+    }
+  }, [readonly, position, map]);
+
+  useEffect(() => {
+    if (!readonly && position && onChange) {
+      onChange({ lat: position.lat.toString(), lng: position.lng.toString() });
+    }
+  }, [position, readonly, onChange]);
 
   const markerIcon = new L.Icon({
     iconUrl: '/marker-icon-2x.png',

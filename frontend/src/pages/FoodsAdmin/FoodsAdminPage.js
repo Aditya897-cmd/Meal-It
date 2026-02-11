@@ -62,7 +62,12 @@ export default function FoodsAdminPage() {
               <Price price={food.price} />
               <div className={classes.actions}>
                 <Link to={'/admin/editFood/' + food.id}>Edit</Link>
-                <Link onClick={() => deleteFood(food)}>Delete</Link>
+                <button 
+                  onClick={() => deleteFood(food)}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', textDecoration: 'underline' }}
+                >
+                  Delete
+                </button>
               </div>
             </div>
           ))}
